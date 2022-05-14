@@ -12,7 +12,7 @@ The basic structure of this, in Python, is:
 SOME_FILE = str(RemoteFile('MY_USERNAME', 'FILENAME.ext'))
 ```
 
-This looks for and downloads the file at `{this repository}/MY_USERNAME/FILENAME.ext`. It is important that I get the `str()` (string) of the object, because that returns the user-localized path to where that asset/file is downloaded. 
+This looks for and downloads the file at `{this repository}/MY_USERNAME/FILENAME.ext`. It is important to use the `str()` (string) of the object, because that returns the user-localized path to where that asset/file is downloaded. 
 
 ## Example
 Take the example of my example CardType called `BetterStandardTitleCard`, located at `CollinHeist/BetterStandardTitleCard` ([here](https://github.com/CollinHeist/TitleCardMaker-CardTypes/blob/master/CollinHeist/BetterStandardTitleCard.py)). I am using a non-standard font (`Comic Sans`), and so I have uploaded that font file within my user folder at `CollinHeist/Comic Sans MS.ttf`. In order for this Card to download and use that font file, I have specified the file as such:
