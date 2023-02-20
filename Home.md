@@ -35,7 +35,7 @@ GRADIENT_IMAGE = REF_DIRECTORY / 'GRADIENT.png'
 ```
 
 # Class Structure
-Below is pseudo-UML class diagram of the necessary for the custom card types that must be implemented:
+Below is pseudo-UML class diagram of the necessary for the custom card types. Only the `UserCardType` is the responsibility of you, the card creator, the rest of these elements are built-in to TCM.
 
 ```mermaid
 classDiagram
