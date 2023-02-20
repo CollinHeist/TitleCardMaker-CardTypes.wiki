@@ -33,3 +33,66 @@ This would make the reference assets, such as the Gradient image, accessible at:
 ```python3
 GRADIENT_IMAGE = REF_DIRECTORY / 'GRADIENT.png'
 ```
+
+# Class Structure
+Below is pseudo-UML class diagram of the necessary for the custom card types that must be implemented:
+
+```mermaid
+classDiagram
+
+class ImageMagick {>>service>>}
+class ImageMagickInterface {
+    <<interface>>
+    escape_chars()
+    run()
+    run_get_output()
+    delete_intermediate_files()
+    print_command_history()
+}
+class ImageMaker {
+    <<Abstract>>
+    __init__()*
+    image_magick
+    get_image_dimensions()
+    get_text_dimensions()
+    reduce_file_size()
+    convert_svg_to_png()
+    create()*
+}
+class BaseCardType {
+    <<Abstract>>
+    resize_and_style
+    style
+    DEFAULT_FONT_CASE = 'upper'
+    EPISODE_TEXT_FORMAT = 'EPISODE [episode_number]'
+    USES_UNIQUE_SOURCES = True
+    BLUR_PROFILE = '0x60'
+    TITLE_CHARACTERISTICS*
+    ARCHIVE_NAME*
+    TITLE_FONT*
+    TITLE_COLOR*
+    FONT_REPLACEMENTS*
+    USES_SEASON_TITLE*
+    __init__(blur, grayscale)*
+    modify_extras()
+    is_custom_font()*
+    is_custom_season_titles()*
+    create()*
+}
+class UserCardType {
+    Abstract Properties*
+    Abstract Methods*
+}
+class RemoteFile {
+    __init__(username, filename)
+    __str__()
+}
+
+ImageMaker --> ImageMagickInterface : IM Commands
+ImageMagickInterface --> ImageMagick : Piped Commands
+ImageMagickInterface <-- ImageMagick : stdout\nstderr
+ImageMagickInterface <-- ImageMaker : Contains
+ImageMaker <-- BaseCardType : SubClasses
+BaseCardType <-- UserCardType : SubClasses
+UserCardType --> "*" RemoteFile : Contains
+```
